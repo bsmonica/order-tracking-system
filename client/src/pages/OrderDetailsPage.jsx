@@ -37,7 +37,8 @@ export default function OrderDetailsPage() {
 
   useEffect(() => {
     fetchOrder();
-    const socket = io();
+    const backendUrl = import.meta.env.VITE_API_URL || 'https://order-tracking-system-r2fk.onrender.com';
+    const socket = io(backendUrl);
     socket.on('orderUpdated', (data) => {
       if (order && data.orderId === order.orderId) {
         fetchOrder();

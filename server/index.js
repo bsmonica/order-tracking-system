@@ -13,9 +13,15 @@ const feedbackRoutes = require('./routes/feedback');
 const app = express();
 const httpServer = http.createServer(app);
 
+const allowedOrigins = [
+  'https://order-tracking-system-two.vercel.app',
+  'http://localhost:5173'
+];
+if (process.env.CLIENT_URL) allowedOrigins.push(process.env.CLIENT_URL);
+
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.CLIENT_URL || 'order-tracking-system-two.vercel.app',
+    origin: allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
   },
 });
@@ -23,7 +29,7 @@ const io = new Server(httpServer, {
 // Make io available in controllers
 app.set('io', io);
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Routes
